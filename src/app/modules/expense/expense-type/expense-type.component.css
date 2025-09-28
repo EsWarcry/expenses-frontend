@@ -1,0 +1,47 @@
+ul li {
+    list-style: none;
+    margin-right: 10px;
+}
+
+ul {
+    display: flex;
+}
+
+.alinear {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.right {
+    margin-left: auto;
+}
+
+.spinner {
+    text-align: center;
+    font-size: 1.2em;
+    color: #007bff;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.table-responsive-container {
+    overflow-x: auto;
+}
+
+.mat-cell:nth-child(1),
+.mat-header-cell:nth-child(1) {
+    flex: 0 0 6%;
+}
+
+mat-form-field {
+    width: 140%;
+}
+
+table {
+    width: 100%;
+    
+}

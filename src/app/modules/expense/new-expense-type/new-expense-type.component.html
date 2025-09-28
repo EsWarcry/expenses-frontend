@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>{{stateForm}} Tipo de Gasto</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="expenseTypeForm">
+        <div class="expense-type-container">
+            <mat-form-field>
+                <mat-label>Nombre Gasto</mat-label>
+                <input matInput placeholder="Nombre Gasto" formControlName="name">
+            </mat-form-field>
+        </div>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="centre-buttons">
+    <button mat-button color="primary" (click)="onSave()" [disabled]="expenseTypeForm.invalid">
+        <mat-icon>save</mat-icon>Agregar
+    </button>
+    <button mat-button color="primary" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon>Cancelar
+    </button>
+</mat-dialog-actions>
