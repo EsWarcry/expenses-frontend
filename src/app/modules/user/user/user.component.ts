@@ -9,6 +9,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NewUserComponent } from '../new-user/new-user.component';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
+import { User } from '../../models/user.model';
 
 @Component({
   selector: 'app-user',
@@ -23,7 +24,7 @@ export class UserComponent implements OnInit{
 
   public loading = false;
   public errorMessage = '';
-  public dataSource = new MatTableDataSource<UserElement>();
+  public dataSource = new MatTableDataSource<User>();
   private snackBar = inject(MatSnackBar);
   
   public dialog = inject(MatDialog);
@@ -57,11 +58,11 @@ export class UserComponent implements OnInit{
 
   processUsersResponse(resp: any){
     if(resp.status == "success" && resp.data){
-      this.dataSource = new MatTableDataSource<UserElement>(resp.data);
+      this.dataSource = new MatTableDataSource<User>(resp.data);
       this.dataSource.paginator = this.paginator;
     }else {
       console.warn('La respuesta de la API, no contiene datos válidos.');
-      this.dataSource = new MatTableDataSource<UserElement>([]);
+      this.dataSource = new MatTableDataSource<User>([]);
     }
   }  
 
@@ -115,14 +116,4 @@ export class UserComponent implements OnInit{
       })
   }
   
-}
-
-interface UserElement{
-    id: number;
-    keycloakId: string;
-    username: string;
-    email: string;
-    firstName: string;
-    lastName: string;
-    phone: string;
 }

@@ -19,4 +19,21 @@ export class ExpenseService {
     const endpoint = `${base_url}/expenses/user/keycloak/${keycloakId}`;
     return this.http.get<ApiResponse<Expense[]>>(endpoint);
   }
+
+  createExpense(expense: Expense, file?: File): Observable<ApiResponse<Expense>> {
+    const formData = new FormData();
+    formData.append('expense', new Blob([JSON.stringify(expense)], { type: 'application/json' }));
+    if (file) {
+      formData.append('file', file);
+    }
+
+    return this.http.post<ApiResponse<Expense>>(`${base_url}/expenses`, formData);
+  }
+
+  uploadImage(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return this.http.post(`${base_url}/expenses/upload`, formData, { responseType: 'text' });
+  }
 }

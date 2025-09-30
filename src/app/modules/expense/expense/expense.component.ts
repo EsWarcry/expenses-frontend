@@ -8,6 +8,7 @@ import { retry, take } from 'rxjs';
 import { ExpenseTypeService } from '../../shared/services/expense-type.service';
 import { MatDialog } from '@angular/material/dialog';
 import { NewExpenseComponent } from '../new-expense/new-expense.component';
+import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-expense',
@@ -23,6 +24,7 @@ export class ExpenseComponent implements OnInit{
   public expenseTypeService = inject(ExpenseTypeService);
   public expenseTypeFind = '';
   public dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
 
   expenses: Expense[] = [];
 
@@ -72,7 +74,22 @@ export class ExpenseComponent implements OnInit{
     const dialogRef = this.dialog.open(NewExpenseComponent, {
       width: '450px',
     });
+
+    dialogRef.afterClosed().subscribe((result: any) => {
+      if(result == 1){
+        this.openSnackBar("Gasto registrado con éxito", "éxito");
+        this.getExpensesByKeycloakId();
+      } else if(result == 2) {
+        this.openSnackBar("Se produjo un error al registrar gasto", "Error");
+      }
+    })
   }
+
+  openSnackBar(message: string, action: string): MatSnackBarRef<SimpleSnackBar>{
+      return this.snackBar.open(message, action, {
+        duration:2000
+      });
+    }
 
   edit(id: number, name: string, mileage: number, expenseDate: Date, amount: number){
 
