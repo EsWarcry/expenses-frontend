@@ -20,6 +20,12 @@ export class ExpenseService {
     return this.http.get<ApiResponse<Expense[]>>(endpoint);
   }
 
+  getExpensesByUserAndMonth(month: number): Observable<ApiResponse<Expense[]>> {
+    const keycloakId = this.keycloakService.getKeycloakInstance().tokenParsed?.sub;
+    const endpoint = `${base_url}/expenses/user/keycloak/${keycloakId}/month/${month}`;
+    return this.http.get<ApiResponse<Expense[]>>(endpoint);
+  }
+
   createExpense(expense: Expense, file?: File): Observable<ApiResponse<Expense>> {
     const formData = new FormData();
     formData.append('expense', new Blob([JSON.stringify(expense)], { type: 'application/json' }));
@@ -36,4 +42,10 @@ export class ExpenseService {
 
     return this.http.post(`${base_url}/expenses/upload`, formData, { responseType: 'text' });
   }
+
+  exportToExcel(keycloakId: string, month: number) {
+    const url = `${base_url}/expenses/export/excel/keycloak/${keycloakId}/month/${month}`;
+    return this.http.get(url, { responseType: 'blob' });
+  }
 }
+

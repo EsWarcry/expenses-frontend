@@ -52,15 +52,15 @@ export class NewExpenseComponent implements OnInit {
 
   }
 
-  private loadUserIdFromKeycloak(): void{
+  private loadUserIdFromKeycloak(): void {
     const keycloakId = this.keycloakService.getKeycloakInstance().tokenParsed?.sub;
 
-    if(keycloakId){
+    if (keycloakId) {
       this.userService.getUserByKeycloakId(keycloakId)
         .pipe(take(1))
         .subscribe({
           next: (resp) => {
-            if(resp.status === 'success' && resp.data){
+            if (resp.status === 'success' && resp.data) {
               this.expenseForm.patchValue({
                 userId: resp.data.id
               });
@@ -91,24 +91,36 @@ export class NewExpenseComponent implements OnInit {
 
   onSave(): void {
     if (this.expenseForm.invalid) return;
-    
+
     this.loading = true;
 
-    this.expenseService.createExpense(this.expenseForm.value)
+    const expenseData = { ...this.expenseForm.value };
+
+    if (expenseData.expenseDate instanceof Date) {
+      // Ajustamos a fecha local sin hora ni zona horaria
+      const localDate = new Date(expenseData.expenseDate);
+      localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
+      expenseData.expenseDate = localDate.toISOString().split('T')[0];
+    }
+
+    this.expenseService.createExpense(expenseData)
       .pipe(take(1))
       .subscribe({
         next: (resp) => {
           console.log("Gasto guardado con éxito", resp);
+          console.log("la fecha es: ", expenseData.expenseDate);
           this.loading = false;
           this.dialogRef.close(1);
         },
-        error:(err) => {
+        error: (err) => {
           console.error("Error al guardar gasto");
           this.loading = false;
         },
       });
 
-    }
+  }
+
+
 
 
   previewImage: string | null = null;
@@ -129,7 +141,7 @@ export class NewExpenseComponent implements OnInit {
     this.expenseService.uploadImage(file).subscribe({
       next: (imageUrl: string) => {
         console.log('Imagen Subida: ', imageUrl);
-        this.expenseForm.patchValue({imageUrl});
+        this.expenseForm.patchValue({ imageUrl });
       },
       error: (err) => console.log('Error subiendo imagen', err)
     })
