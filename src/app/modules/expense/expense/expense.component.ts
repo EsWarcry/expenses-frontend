@@ -10,11 +10,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { NewExpenseComponent } from '../new-expense/new-expense.component';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { KeycloakService } from 'keycloak-angular';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-expense',
   standalone: true,
-  imports: [MaterialModule, CommonModule],
+  imports: [MaterialModule, CommonModule, FormsModule],
   templateUrl: './expense.component.html',
   styleUrl: './expense.component.css'
 })
@@ -146,6 +147,30 @@ export class ExpenseComponent implements OnInit {
     })
   }
 
+  filterMode: 'month' | 'range' = 'month';
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+
+  filterByDateRange(){
+    if (!this.startDate || !this.endDate) {
+      alert('Por favor selecciona ambas fechas');
+      return;
+    }
+
+    const keycloakId = this.keycloakService.getKeycloakInstance().tokenParsed?.sub;
+    this.expenseService.getExpesesByDateRange(keycloakId!, this.startDate, this.endDate)
+      .pipe(take(1))
+      .subscribe({
+        next: (resp: any) => {
+          if(resp.status === 'success' && resp.data){
+            this.dataSource = new MatTableDataSource(resp.data.expenses);
+            this.totalAmount = resp.data.totalAmount;
+          }
+        },
+        error: (err) => console.error('Error buscando por rango', err)
+      });
+
+  }
   months = [
     { value: 1, label: 'Enero' },
     { value: 2, label: 'Febrero' },

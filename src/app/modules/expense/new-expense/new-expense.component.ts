@@ -96,8 +96,8 @@ export class NewExpenseComponent implements OnInit {
 
     const expenseData = { ...this.expenseForm.value };
 
+    // Ajusta la zona horaira para que no haya ese desface por un dia.
     if (expenseData.expenseDate instanceof Date) {
-      // Ajustamos a fecha local sin hora ni zona horaria
       const localDate = new Date(expenseData.expenseDate);
       localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
       expenseData.expenseDate = localDate.toISOString().split('T')[0];

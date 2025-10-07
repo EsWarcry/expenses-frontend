@@ -1,4 +1,4 @@
-table{
+table {
     width: 100%;
 }
 
@@ -11,21 +11,21 @@ ul li {
     margin-right: 10px;
 }
 
-.alinear{
+.alinear {
     text-align: center;
     margin-top: 20px;
 }
 
-.right{
+.right {
     margin-left: auto;
 }
 
-mat-form-field{
+mat-form-field {
     width: 140%;
 }
 
 .mat-cell:nth-child(1),
-.mat-header-cell:nth-child(1){
+.mat-header-cell:nth-child(1) {
     flex: 0 0 6%;
 }
 
@@ -33,20 +33,29 @@ mat-form-field{
     text-align: center;
     font-size: 1.2em;
     color: #007bff;
-  }
-  
-  .error {
+}
+
+.error {
     color: red;
     text-align: center;
     font-size: 1.2em;
-  }
+}
 
-  .table-responsive-container{
+.table-responsive-container {
     overflow-x: auto;
-  }
+}
 
-  h2{
+h2 {
     text-align: center;
     margin-top: 20px;
-  }
+}
 
+.filter-section {
+    margin-bottom: 1rem;
+}
+
+.filter-by-month, .filter-by-range {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
