@@ -27,8 +27,9 @@ export class ExpenseService {
   }
 
   getExpesesByDateRange(keycloakId: string, startDate: Date, endDate: Date): Observable<ApiResponse<Expense[]>>{
-    const start = startDate.toISOString().split('T')[0];
-    const end = endDate.toISOString().split('T')[0];
+    const formatDate = (date: Date) => date.toLocaleDateString('en-CA');
+    const start = formatDate(startDate);
+    const end = formatDate(endDate);
     const endpoint =  `${base_url}/expenses/user/keycloak/${keycloakId}/range?startDate=${start}&endDate=${end}`;
     return this.http.get<ApiResponse<Expense[]>>(endpoint);
   }
@@ -50,9 +51,9 @@ export class ExpenseService {
     return this.http.post(`${base_url}/expenses/upload`, formData, { responseType: 'text' });
   }
 
-  exportToExcel(keycloakId: string, month: number) {
-    const url = `${base_url}/expenses/export/excel/keycloak/${keycloakId}/month/${month}`;
-    return this.http.get(url, { responseType: 'blob' });
+  exportToExcel(expenses: any[]): Observable<Blob> {
+    const url = `${base_url}/expenses/export/excel`;
+    return this.http.post(url, expenses, { responseType: 'blob' });
   }
 
   

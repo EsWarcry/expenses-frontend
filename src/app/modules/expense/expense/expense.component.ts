@@ -118,6 +118,8 @@ export class ExpenseComponent implements OnInit {
   }
 
   exportToExcel() {
+
+    const expenses = this.dataSource.data;
     const keycloakId = this.keycloakService.getKeycloakInstance().tokenParsed?.sub;
     const selectedMonth = this.selectedMonth;
 
@@ -130,12 +132,12 @@ export class ExpenseComponent implements OnInit {
       return;
     }
 
-    this.expenseService.exportToExcel(keycloakId, selectedMonth).subscribe({
+    this.expenseService.exportToExcel(expenses).subscribe({
       next: (blob) => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `gastos_mes_${selectedMonth}.xlsx`;
+        a.download = `gastos_${selectedMonth}.xlsx`;
         a.click();
         window.URL.revokeObjectURL(url);
 
