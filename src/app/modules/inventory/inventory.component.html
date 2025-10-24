@@ -1,0 +1,97 @@
+<div class="inventory-root">
+  <h2 class="title">Gestión de Inventario</h2>
+
+  <!-- SECCIÓN SUPERIOR: dos columnas -->
+  <div class="container">
+    <!-- Izquierda: Añadir elementos -->
+    <div class="form-section">
+      <h3>Añadir elementos</h3>
+
+      <mat-form-field appearance="fill" class="mat-field">
+        <mat-label>Código de Inventario (CI)</mat-label>
+        <input matInput [(ngModel)]="ci" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="mat-field">
+        <mat-label>Número de Serie</mat-label>
+        <input matInput [(ngModel)]="serialNumber" />
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="addItem()">Añadir</button>
+      </div>
+    </div>
+
+    <!-- Derecha: Lista temporal -->
+    <div class="temp-list-section">
+      <h3>Lista inventario</h3>
+
+      <div *ngIf="tempList.length === 0" class="empty-text">
+        No hay elementos añadidos aún.
+      </div>
+
+      <ul *ngIf="tempList.length > 0" class="temp-list">
+        <li *ngFor="let item of tempList; let i = index" class="temp-item">
+          <span>{{ item.ci || item.serialNumber }}</span>
+          <button mat-icon-button color="warn" (click)="removeItem(i)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </li>
+      </ul>
+
+      <div class="actions" style="justify-content: flex-end;">
+        <button mat-raised-button color="primary" (click)="consult()">Consultar</button>
+        <button mat-raised-button color="primary" (click)="exportExcel()">Exportar Excel</button>
+        <button mat-raised-button color="warn" (click)="clearList()">Limpiar Lista</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN INFERIOR: resultados -->
+  <div class="results-section">
+    <h3>Resultados de la Consulta</h3>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="results" class="mat-elevation-z2">
+        <!-- columnas... igual que tenías -->
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>Tipo</th>
+          <td mat-cell *matCellDef="let row">{{ row.type }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="brand">
+          <th mat-header-cell *matHeaderCellDef>Marca</th>
+          <td mat-cell *matCellDef="let row">{{ row.brand }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="model">
+          <th mat-header-cell *matHeaderCellDef>Modelo</th>
+          <td mat-cell *matCellDef="let row">{{ row.model }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="serialNumber">
+          <th mat-header-cell *matHeaderCellDef>N° Serie</th>
+          <td mat-cell *matCellDef="let row">{{ row.serialNumber }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ci">
+          <th mat-header-cell *matHeaderCellDef>CI</th>
+          <td mat-cell *matCellDef="let row">{{ row.ci }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="queryDate">
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <td mat-cell *matCellDef="let row">{{ row.queryDate | date: 'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="userName">
+          <th mat-header-cell *matHeaderCellDef>Usuario</th>
+          <td mat-cell *matCellDef="let row">{{ row.userName }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>
+</div>

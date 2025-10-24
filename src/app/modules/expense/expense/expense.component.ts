@@ -10,12 +10,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { NewExpenseComponent } from '../new-expense/new-expense.component';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { KeycloakService } from 'keycloak-angular';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-expense',
   standalone: true,
-  imports: [MaterialModule, CommonModule, FormsModule],
+  imports: [MaterialModule, CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './expense.component.html',
   styleUrl: './expense.component.css'
 })

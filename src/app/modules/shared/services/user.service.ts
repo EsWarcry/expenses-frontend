@@ -40,4 +40,9 @@ export class UserService {
     return this.http.get<ApiResponse<User>>(endpoint);
 
   }
+
+  getRolesUser(){
+    const endpoint = `${base_url}/users/keycloak/roles`;
+    return this.http.get(endpoint);
+  }
 }

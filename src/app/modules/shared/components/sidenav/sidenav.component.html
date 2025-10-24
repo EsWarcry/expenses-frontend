@@ -2,7 +2,7 @@
 
     <mat-toolbar color="primary" class="dashboar-toolbar">
         <button mat-icon-button (click)="snav.toggle()"><mat-icon>menu</mat-icon></button>
-        <h1 class="name">KIT GASTOS</h1>
+        <h1 class="name">GASTOS</h1>
 
         <div class="right">
             <ul>
@@ -34,15 +34,19 @@
             fixedTopGap="56">
             <mat-nav-list>
                 <div class="profile-card">
-                    <div class="header">
-                        <h2>ALVARO</h2>
+                    <div class="user-info flex items-center gap-2 p-4 border-b">
+                        <mat-icon>account_circle</mat-icon>
+                        <div>
+                            <div class="font-medium">{{ userName }}</div>
+                            <button mat-button color="warn" (click)="logout()">Cerrar sesión</button>
+                        </div>
                     </div>
                 </div>
                 <mat-divider></mat-divider>
-                <a mat-list-item [routerLink]="nav.route" *ngFor="let nav of menuNav">
+                <a mat-list-item [routerLink]="nav.route" *ngFor="let nav of filterdMenu">
                     <div class="nav-item-content">
                         <mat-icon class="icono">{{nav.icon}}</mat-icon>
-                        <span>{{nav.name}}</span> 
+                        <span>{{nav.name}}</span>
                     </div>
 
                 </a>
